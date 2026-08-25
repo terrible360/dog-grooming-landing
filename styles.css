@@ -1,0 +1,668 @@
+/* Root Variables */
+:root {
+    --cream: #f5f1ed;
+    --sage: #7a9b8e;
+    --charcoal: #2c2c2c;
+    --accent-light: #e8dfd7;
+    --accent-dark: #5a7b6e;
+    --error: #d32f2f;
+    --success: #388e3c;
+    
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    --spacing-xxl: 4rem;
+    
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.25rem;
+    --font-size-xl: 1.5rem;
+    --font-size-2xl: 2rem;
+    --font-size-3xl: 2.5rem;
+    
+    --transition: 0.3s ease-in-out;
+    --radius: 8px;
+}
+
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--charcoal);
+    background-color: var(--cream);
+    font-size: var(--font-size-base);
+}
+
+/* Safety reset: some CSS resets (e.g. Tailwind) override [hidden] display */
+[hidden] {
+    display: none;
+}
+
+/* Accessibility */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--sage);
+    color: white;
+    padding: var(--spacing-sm);
+    text-decoration: none;
+    z-index: 100;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* Navigation */
+.navbar {
+    background-color: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--spacing-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    text-decoration: none;
+    color: var(--charcoal);
+}
+
+/* CHANGED: .logo h1 → .logo-text (logo is now <a>, not <div> + <h1>) */
+.logo-text {
+    font-size: var(--font-size-lg);
+    margin: 0;
+    color: var(--sage);
+    font-weight: 700;
+}
+
+.logo-icon {
+    font-size: var(--font-size-2xl);
+}
+
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: var(--spacing-xs);
+}
+
+.menu-toggle span {
+    width: 25px;
+    height: 3px;
+    background-color: var(--charcoal);
+    margin: 4px 0;
+    transition: var(--transition);
+}
+
+.menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(10px, 10px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: var(--spacing-lg);
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--charcoal);
+    font-weight: 500;
+    transition: color var(--transition);
+}
+
+/* IMPROVED: :focus-visible only shows ring for keyboard users, not mouse clicks */
+.nav-links a:hover,
+.nav-links a:focus-visible {
+    color: var(--sage);
+    outline: none;
+}
+
+/* Mobile Menu */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background-color: white;
+        flex-direction: column;
+        gap: 0;
+        padding: var(--spacing-md);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height var(--transition);
+    }
+
+    .nav-links.active {
+        max-height: 300px;
+    }
+
+    .nav-links li {
+        border-bottom: 1px solid var(--accent-light);
+        padding: var(--spacing-sm) 0;
+    }
+
+    .nav-links li:last-child {
+        border-bottom: none;
+    }
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, var(--sage) 0%, var(--accent-dark) 100%);
+    color: white;
+    padding: var(--spacing-xxl) var(--spacing-md);
+    text-align: center;
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* CHANGED: h2 → h1 (heading hierarchy corrected in HTML) */
+.hero-content h1 {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--spacing-md);
+}
+
+.hero-content p {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--spacing-lg);
+    opacity: 0.95;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        min-height: 50vh;
+        padding: var(--spacing-xl) var(--spacing-md);
+    }
+
+    .hero-content h1 {
+        font-size: var(--font-size-xl);
+    }
+
+    .hero-content p {
+        font-size: var(--font-size-base);
+    }
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: var(--font-size-base);
+}
+
+.btn-primary {
+    background-color: var(--sage);
+    color: white;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+    background-color: var(--accent-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(122, 155, 142, 0.4);
+    outline: none;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--sage);
+    border: 2px solid var(--sage);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+    background-color: var(--sage);
+    color: white;
+    outline: none;
+}
+
+/* ADDED: Contextual overrides — sage-on-sage had poor contrast on the CTA background */
+.booking-cta .btn-primary {
+    background-color: white;
+    color: var(--accent-dark);
+}
+
+.booking-cta .btn-primary:hover,
+.booking-cta .btn-primary:focus-visible {
+    background-color: var(--cream);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
+}
+
+.booking-cta .btn-secondary {
+    color: white;
+    border-color: white;
+}
+
+.booking-cta .btn-secondary:hover,
+.booking-cta .btn-secondary:focus-visible {
+    background-color: white;
+    color: var(--accent-dark);
+}
+
+/* Services Section */
+.services {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--spacing-xxl) var(--spacing-md);
+}
+
+.services h2 {
+    text-align: center;
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--spacing-xl);
+    color: var(--charcoal);
+}
+
+.services-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.service-card {
+    background-color: white;
+    padding: var(--spacing-lg);
+    border-radius: var(--radius);
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: var(--transition);
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 24px rgba(122, 155, 142, 0.15);
+}
+
+.service-icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.service-card h3 {
+    color: var(--sage);
+    margin-bottom: var(--spacing-sm);
+}
+
+.service-card p {
+    color: #666;
+    font-size: var(--font-size-sm);
+}
+
+@media (max-width: 768px) {
+    .services {
+        padding: var(--spacing-xl) var(--spacing-md);
+    }
+
+    .services h2 {
+        font-size: var(--font-size-xl);
+    }
+
+    .services-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Testimonials Section */
+.testimonials {
+    background-color: var(--accent-light);
+    padding: var(--spacing-xxl) var(--spacing-md);
+}
+
+.testimonials h2 {
+    text-align: center;
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--spacing-xl);
+    color: var(--charcoal);
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.testimonials-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.testimonial-card {
+    background-color: white;
+    padding: var(--spacing-lg);
+    border-radius: var(--radius);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.stars {
+    color: #ffc107;
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--spacing-sm);
+}
+
+.testimonial-card blockquote {
+    margin: 0;
+}
+
+/* IMPROVED: Scoped to blockquote p — avoids accidentally matching footer content */
+.testimonial-card blockquote p {
+    font-style: italic;
+    color: #555;
+    margin-bottom: var(--spacing-sm);
+}
+
+/* CHANGED: Restructured to match new <cite> + <span> markup */
+.testimonial-card footer {
+    font-size: var(--font-size-sm);
+    font-style: normal;
+}
+
+.testimonial-card cite {
+    font-weight: 600;
+    color: var(--sage);
+    font-style: normal;
+}
+
+/* ADDED: Muted style for the "Golden Retriever owner" detail text */
+.testimonial-detail {
+    color: #888;
+    margin-left: var(--spacing-xs);
+}
+
+@media (max-width: 768px) {
+    .testimonials {
+        padding: var(--spacing-xl) var(--spacing-md);
+    }
+
+    .testimonials h2 {
+        font-size: var(--font-size-xl);
+    }
+
+    .testimonials-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Booking CTA */
+.booking-cta {
+    background: linear-gradient(135deg, var(--sage) 0%, var(--accent-dark) 100%);
+    color: white;
+    padding: var(--spacing-xxl) var(--spacing-md);
+    text-align: center;
+}
+
+.booking-cta h2 {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--spacing-md);
+}
+
+.booking-cta p {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--spacing-lg);
+    opacity: 0.95;
+}
+
+.booking-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    justify-content: center;
+    align-items: center;
+}
+
+.booking-buttons .btn {
+    min-width: 200px;
+}
+
+@media (min-width: 769px) {
+    .booking-buttons {
+        flex-direction: row;
+    }
+}
+
+@media (max-width: 768px) {
+    .booking-cta h2 {
+        font-size: var(--font-size-xl);
+    }
+
+    .booking-cta p {
+        font-size: var(--font-size-base);
+    }
+}
+
+/* Contact Form */
+.contact {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: var(--spacing-xxl) var(--spacing-md);
+}
+
+.contact h2 {
+    text-align: center;
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--spacing-xl);
+    color: var(--charcoal);
+}
+
+.contact-form {
+    background-color: white;
+    padding: var(--spacing-lg);
+    border-radius: var(--radius);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.form-group {
+    margin-bottom: var(--spacing-lg);
+}
+
+label {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    font-weight: 600;
+    color: var(--charcoal);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+    width: 100%;
+    padding: var(--spacing-sm);
+    border: 2px solid var(--accent-light);
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: var(--font-size-base);
+    transition: var(--transition);
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(122, 155, 142, 0.1);
+}
+
+/* ADDED: select.error — was missing, now needed since the <select> has an error span */
+input.error,
+select.error,
+textarea.error {
+    border-color: var(--error);
+}
+
+.error-message {
+    display: block;
+    color: var(--error);
+    font-size: var(--font-size-sm);
+    margin-top: var(--spacing-xs);
+    min-height: 1.25em; /* ADDED: prevents layout shift when errors appear */
+}
+
+.form-note {
+    font-size: var(--font-size-sm);
+    color: #666;
+    margin-top: var(--spacing-md);
+}
+
+/* CHANGED: Removed display:none — hiding is now handled by the [hidden] attribute in HTML */
+.form-success {
+    background-color: #e8f5e9;
+    color: var(--success);
+    padding: var(--spacing-md);
+    border-radius: var(--radius);
+    margin-bottom: var(--spacing-lg);
+    border-left: 4px solid var(--success);
+}
+
+/* ADDED: Style for the success heading added in HTML */
+.form-success h3 {
+    margin-bottom: var(--spacing-xs);
+}
+
+@media (max-width: 768px) {
+    .contact {
+        padding: var(--spacing-xl) var(--spacing-md);
+    }
+
+    .contact h2 {
+        font-size: var(--font-size-xl);
+    }
+
+    .contact-form {
+        padding: var(--spacing-md);
+    }
+}
+
+/* Footer */
+.footer {
+    background-color: var(--charcoal);
+    color: white;
+    padding: var(--spacing-xl) var(--spacing-md);
+    margin-top: var(--spacing-xxl);
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.footer-section h3,
+.footer-section h4 {
+    color: var(--sage);
+    margin-bottom: var(--spacing-sm);
+}
+
+.footer-section p {
+    font-size: var(--font-size-sm);
+    opacity: 0.9;
+    line-height: 1.8;
+}
+
+/* ADDED: Footer contact list (phone/email are now <a> inside a <ul>) */
+.footer-contact-list {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-contact-list li {
+    font-size: var(--font-size-sm);
+    opacity: 0.9;
+    line-height: 1.8;
+}
+
+/* ADDED: Footer link styles (previously plain text, now clickable <a> tags) */
+.footer-section a {
+    color: white;
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+.footer-section a:hover,
+.footer-section a:focus-visible {
+    color: var(--sage);
+    outline: none;
+}
+
+.footer-credit {
+    text-align: center;
+    font-size: var(--font-size-sm);
+    opacity: 0.8;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: var(--spacing-md);
+}
+
+@media (max-width: 768px) {
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Utility */
+main {
+    width: 100%;
+}
+
+/* Print Styles */
+@media print {
+    .navbar,
+    .skip-link,
+    .menu-toggle {
+        display: none;
+    }
+}
